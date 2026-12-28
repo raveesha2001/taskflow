@@ -302,3 +302,27 @@
     transition: none !important;
   }
 }
+
+/* Theme-aware layout elements */
+.sidebar-brand-icon,
+.sidebar-link.active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.sidebar-link.active {
+  box-shadow: 0 4px 14px var(--color-shadow);
+}
+
+.header-avatar {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+
+.header-menu-button:hover {
+  background: var(--color-surface-hover);
+}
+
+.header-menu-button {
+  color: var(--color-text);
+}

@@ -10,7 +10,13 @@ import NotFoundPage from './pages/NotFoundPage';
 import ProtectedRoute from './routes/ProtectedRoute';
 import MainLayout from './layouts/MainLayout';
 
+import { useTheme } from './hooks/useTheme';
+import './styles/themes.css';
+
 export default function App() {
+  // Apply the global workspace theme
+  useTheme();
+
   return (
     <HashRouter>
       <Routes>

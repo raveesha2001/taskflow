@@ -352,3 +352,25 @@
     transition: none !important;
   }
 }
+
+/* Theme-aware dashboard elements */
+.recent-task-row:hover {
+  background: var(--color-surface-hover);
+}
+
+.recent-task-icon {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+
+.progress-track {
+  stroke: var(--color-border);
+}
+
+.progress-indicator {
+  stroke: var(--color-primary);
+}
+
+.panel-link {
+  color: var(--color-accent-text);
+}

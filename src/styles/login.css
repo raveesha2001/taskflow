@@ -503,3 +503,96 @@
     transition: none !important;
   }
 }
+
+/* Theme-aware login page */
+.login-page,
+.login-form-panel {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.login-brand-panel {
+  background: var(--color-sidebar);
+}
+
+.login-brand-icon {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.login-brand-content h1 span,
+.login-eyebrow {
+  color: #c7d2fe;
+}
+
+.login-heading h2,
+.login-field label {
+  color: var(--color-text);
+}
+
+.login-heading p {
+  color: var(--color-muted);
+}
+
+.login-input-wrapper {
+  background: var(--color-surface);
+  border-color: var(--color-input-border);
+  color: var(--color-muted);
+}
+
+.login-input-wrapper:focus-within {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.login-input-wrapper input {
+  color: var(--color-text);
+  background: transparent;
+}
+
+.login-input-wrapper input::placeholder {
+  color: var(--color-muted);
+}
+
+.login-input-wrapper input:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-text);
+  -webkit-box-shadow:
+    0 0 0 1000px var(--color-surface) inset;
+}
+
+.login-submit {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.login-submit:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  box-shadow: 0 8px 20px var(--color-shadow);
+}
+
+.login-demo {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+  border-color: var(--color-border);
+}
+
+.login-demo p,
+.login-demo strong,
+.login-demo span {
+  color: var(--color-accent-text);
+}
+
+.login-demo button {
+  background: var(--color-surface);
+  color: var(--color-accent-text);
+  border-color: var(--color-border);
+}
+
+.login-error {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.login-mobile-brand {
+  color: var(--color-text);
+}

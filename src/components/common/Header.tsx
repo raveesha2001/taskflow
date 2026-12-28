@@ -1,7 +1,7 @@
 import { Menu } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
-
+import ThemeSwitcher from './ThemeSwitcher';
 interface HeaderProps {
   isSidebarOpen: boolean;
   onMenuClick: () => void;
@@ -43,7 +43,7 @@ export default function Header({
           aria-label="Toggle navigation"
           aria-expanded={isSidebarOpen}
           aria-controls="app-sidebar">
-            
+
           <Menu size={24} aria-hidden="true" />
         </button>
 
@@ -54,6 +54,7 @@ export default function Header({
 
       {/* Signed-in user information */}
       <div className="header-profile">
+        <ThemeSwitcher />
         <div
           className="header-avatar"
           aria-hidden="true">
