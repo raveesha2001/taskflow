@@ -8,18 +8,33 @@ import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
 import NotFoundPage from './pages/NotFoundPage';
 import ProtectedRoute from './routes/ProtectedRoute';
+import MainLayout from './layouts/MainLayout';
 
 export default function App() {
   return (
     <HashRouter>
       <Routes>
-        <Route path="/login" element={<LoginPage />} />
+        {/* Public route */}
+        <Route
+          path="/login"
+          element={<LoginPage />}
+        />
 
+        {/* Protected application routes */}
         <Route element={<ProtectedRoute />}>
-          <Route path="/" element={<DashboardPage />} />
+          <Route element={<MainLayout />}>
+            <Route
+              path="/"
+              element={<DashboardPage />}
+            />
+          </Route>
         </Route>
 
-        <Route path="*" element={<NotFoundPage />} />
+        {/* Page not found */}
+        <Route
+          path="*"
+          element={<NotFoundPage />}
+        />
       </Routes>
     </HashRouter>
   );
