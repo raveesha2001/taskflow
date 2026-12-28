@@ -50,7 +50,9 @@ export default function Sidebar({
           <CheckCircle2 size={25} aria-hidden="true" />
         </div>
 
-        <span>TaskFlow</span>
+        <span className="sidebar-brand-name">
+        TaskFlow
+        </span>
 
         <button
           type="button"
@@ -76,16 +78,21 @@ export default function Sidebar({
 
           return (
             <NavLink
-              key={item.path}
-              to={item.path}
-              end
-              onClick={onClose}
-              className={({ isActive }) =>
-                `sidebar-link ${isActive ? 'active' : ''}`
-              }>
+                key={item.path}
+                to={item.path}
+                end
+                onClick={onClose}
+                title={item.label}
+                aria-label={item.label}
+                className={({ isActive }) =>
+                    `sidebar-link ${isActive ? 'active' : ''}`
+                }
+            >
+                <Icon size={20} aria-hidden="true" />
 
-              <Icon size={20} aria-hidden="true" />
-              <span>{item.label}</span>
+                <span className="sidebar-link-label">
+                    {item.label}
+                </span>
             </NavLink>
           );
         })}
@@ -94,12 +101,17 @@ export default function Sidebar({
       {/* Sign out action */}
       <div className="sidebar-footer">
         <button
-          type="button"
-          className="sidebar-logout"
-          onClick={logout}>
+            type="button"
+            className="sidebar-logout"
+            onClick={logout}
+            title="Logout"
+            aria-label="Logout"
+        >
+            <LogOut size={20} aria-hidden="true" />
 
-          <LogOut size={20} aria-hidden="true" />
-          <span>Logout</span>
+            <span className="sidebar-link-label">
+                Logout
+            </span>
         </button>
       </div>
     </aside>

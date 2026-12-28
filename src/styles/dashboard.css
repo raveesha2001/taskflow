@@ -374,3 +374,32 @@
 .panel-link {
   color: var(--color-accent-text);
 }
+
+/* Enhanced dashboard panels */
+.dashboard-panel {
+  box-shadow: 0 3px 14px var(--color-shadow);
+}
+
+.recent-task-row {
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.recent-task-row:hover {
+  transform: translateX(3px);
+}
+
+.recent-task-icon {
+  transition: transform 0.2s ease;
+}
+
+.recent-task-row:hover .recent-task-icon {
+  transform: scale(1.06);
+}
+
+.progress-ring {
+  filter: drop-shadow(
+    0 5px 8px var(--color-shadow)
+  );
+}

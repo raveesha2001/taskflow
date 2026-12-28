@@ -218,3 +218,77 @@
   background: var(--color-danger-soft);
   color: var(--color-danger);
 }
+
+/* Premium statistics card accents */
+.stat-primary {
+  --stat-accent: var(--color-primary);
+  --stat-soft: var(--color-accent-soft);
+}
+
+.stat-warning {
+  --stat-accent: var(--color-warning);
+  --stat-soft: var(--color-warning-soft);
+}
+
+.stat-info {
+  --stat-accent: var(--color-info);
+  --stat-soft: var(--color-info-soft);
+}
+
+.stat-success {
+  --stat-accent: var(--color-success);
+  --stat-soft: var(--color-success-soft);
+}
+
+.stat-danger {
+  --stat-accent: var(--color-danger);
+  --stat-soft: var(--color-danger-soft);
+}
+
+.stat-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-top: 3px solid var(--stat-accent);
+  box-shadow: 0 3px 12px var(--color-shadow);
+}
+
+/* Decorative card background */
+.stat-card::before,
+.stat-card::after {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--stat-soft);
+  content: '';
+  pointer-events: none;
+}
+
+.stat-card::before {
+  width: 120px;
+  height: 120px;
+  top: -65px;
+  right: -35px;
+  opacity: 0.5;
+}
+
+.stat-card::after {
+  width: 90px;
+  height: 90px;
+  top: -45px;
+  right: -25px;
+  opacity: 0.7;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px var(--color-shadow);
+}
+
+.stat-icon {
+  transition: transform 0.25s ease;
+}
+
+.stat-card:hover .stat-icon {
+  transform: scale(1.08);
+}

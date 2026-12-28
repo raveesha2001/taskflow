@@ -1,7 +1,16 @@
-import { Menu } from 'lucide-react';
+import {
+  Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
+} from 'lucide-react';
+
 import { useLocation } from 'react-router-dom';
+
 import { useAuthStore } from '../../store/authStore';
+import { useLayoutStore } from '../../store/layoutStore';
+
 import ThemeSwitcher from './ThemeSwitcher';
+
 interface HeaderProps {
   isSidebarOpen: boolean;
   onMenuClick: () => void;
@@ -25,6 +34,14 @@ export default function Header({
   const user = useAuthStore((state) => state.user);
   const location = useLocation();
 
+  const isSidebarCollapsed = useLayoutStore(
+    (state) => state.isSidebarCollapsed,
+  );
+
+  const toggleSidebar = useLayoutStore(
+    (state) => state.toggleSidebar,
+  );
+
   // Generate profile initials
   const initials = (user?.name ?? 'User')
     .split(' ')
@@ -36,14 +53,47 @@ export default function Header({
   return (
     <header className="app-header">
       <div className="header-left">
+
+        {/* Desktop sidebar toggle */}
+        <button
+          type="button"
+          className="desktop-sidebar-toggle"
+          onClick={toggleSidebar}
+          aria-label={
+            isSidebarCollapsed
+              ? 'Expand sidebar'
+              : 'Collapse sidebar'
+          }
+          aria-expanded={!isSidebarCollapsed}
+          aria-controls="app-sidebar"
+          title={
+            isSidebarCollapsed
+              ? 'Expand sidebar'
+              : 'Collapse sidebar'
+          }
+        >
+          {isSidebarCollapsed ? (
+            <PanelLeftOpen
+              size={21}
+              aria-hidden="true"
+            />
+          ) : (
+            <PanelLeftClose
+              size={21}
+              aria-hidden="true"
+            />
+          )}
+        </button>
+
+        {/* Mobile sidebar toggle */}
         <button
           type="button"
           className="header-menu-button"
           onClick={onMenuClick}
           aria-label="Toggle navigation"
           aria-expanded={isSidebarOpen}
-          aria-controls="app-sidebar">
-
+          aria-controls="app-sidebar"
+        >
           <Menu size={24} aria-hidden="true" />
         </button>
 
@@ -52,13 +102,14 @@ export default function Header({
         </span>
       </div>
 
-      {/* Signed-in user information */}
+      {/* Appearance and user profile */}
       <div className="header-profile">
         <ThemeSwitcher />
+
         <div
           className="header-avatar"
-          aria-hidden="true">
-
+          aria-hidden="true"
+        >
           {initials}
         </div>
 

@@ -1,15 +1,13 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-
+import WelcomeBanner from '../components/common/WelcomeBanner';
 import {
   ListTodo,
   Clock,
   LoaderCircle,
   CheckCircle2,
   AlertTriangle,
-  Plus,
   ArrowRight,
-  CalendarDays,
 } from 'lucide-react';
 
 import { useAuthStore } from '../store/authStore';
@@ -56,38 +54,25 @@ export default function DashboardPage() {
     )
     .slice(0, 5);
 
-  const currentDate = new Date().toLocaleDateString(
-    'en-GB',
-    {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    },
-  );
+//   const currentDate = new Date().toLocaleDateString(
+//     'en-GB',
+//     {
+//       weekday: 'long',
+//       day: 'numeric',
+//       month: 'long',
+//       year: 'numeric',
+//     },
+//   );
+
+
 
   return (
     <section className="dashboard-page">
-      {/* Dashboard heading */}
-      <div className="dashboard-heading">
-        <div>
-          <div className="dashboard-date">
-            <CalendarDays size={16} aria-hidden="true" />
-            {currentDate}
-          </div>
-
-          <h1>Welcome back, {user?.name ?? 'User'}!</h1>
-
-          <p>
-            Here's an overview of your tasks and progress.
-          </p>
-        </div>
-
-        <Link to="/tasks/new" className="btn-primary">
-          <Plus size={19} aria-hidden="true" />
-          New Task
-        </Link>
-      </div>
+        <WelcomeBanner
+            userName={user?.name ?? 'User'}
+            total={stats.total}
+            completed={stats.completed}
+        />
 
       {/* Data loading and feedback states */}
       {error ? (
