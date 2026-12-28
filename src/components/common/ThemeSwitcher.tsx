@@ -1,42 +1,66 @@
 import { useEffect, useRef, useState } from 'react';
-import { Palette, Check, X } from 'lucide-react';
+
+import {
+  Palette,
+  Sun,
+  Moon,
+  Leaf,
+  Waves,
+  Sunset,
+  X,
+} from 'lucide-react';
+
+import type { LucideIcon } from 'lucide-react';
+import type { Theme } from '../../types/theme';
 
 import { useThemeStore } from '../../store/themeStore';
-import type { ThemeOption } from '../../types/theme';
 
 import '../../styles/theme-switcher.css';
 
+interface ThemeItem {
+  id: Theme;
+  name: string;
+  icon: LucideIcon;
+  color: string;
+  background: string;
+}
+
 // Available workspace themes
-const themeOptions: ThemeOption[] = [
+const themeOptions: ThemeItem[] = [
   {
     id: 'light',
     name: 'Signature Light',
-    description: 'Clean and minimal',
-    colors: ['#0f172a', '#4f46e5', '#f8fafc'],
+    icon: Sun,
+    color: '#4f46e5',
+    background: '#eef2ff',
   },
   {
     id: 'dark',
     name: 'Midnight Dark',
-    description: 'Modern dark workspace',
-    colors: ['#080d18', '#a5b4fc', '#0f172a'],
+    icon: Moon,
+    color: '#6366f1',
+    background: '#e0e7ff',
   },
   {
     id: 'forest',
     name: 'Forest Green',
-    description: 'Natural and calming',
-    colors: ['#12372b', '#15734f', '#edf5ef'],
+    icon: Leaf,
+    color: '#15734f',
+    background: '#dcfce7',
   },
   {
     id: 'ocean',
     name: 'Ocean Blue',
-    description: 'Fresh and focused',
-    colors: ['#102f49', '#0369a1', '#edf5fa'],
+    icon: Waves,
+    color: '#0369a1',
+    background: '#e0f2fe',
   },
   {
     id: 'sand',
     name: 'Warm Sand',
-    description: 'Soft and elegant',
-    colors: ['#392c25', '#9a4f2e', '#f6f0e7'],
+    icon: Sunset,
+    color: '#9a4f2e',
+    background: '#f4e2d1',
   },
 ];
 
@@ -49,7 +73,11 @@ export default function ThemeSwitcher() {
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
-  // Close the panel and restore keyboard focus
+  const selectedTheme = themeOptions.find(
+    (option) => option.id === theme,
+  );
+
+  // Close popup and restore focus
   function closePanel() {
     setIsOpen(false);
     triggerRef.current?.focus();
@@ -103,14 +131,15 @@ export default function ThemeSwitcher() {
       className="theme-switcher"
       ref={containerRef}
     >
-      {/* Appearance button */}
+      {/* Appearance trigger */}
       <button
         ref={triggerRef}
         type="button"
-        className="theme-trigger"
+        className={`theme-trigger ${isOpen ? 'is-active' : ''}`}
         aria-label="Change appearance"
         aria-expanded={isOpen}
-        aria-controls="theme-panel"
+        aria-controls={isOpen ? 'theme-panel' : undefined}
+        title="Change appearance"
         onClick={() => setIsOpen((previous) => !previous)}
       >
         <Palette size={21} aria-hidden="true" />
@@ -122,14 +151,11 @@ export default function ThemeSwitcher() {
           className="theme-panel"
           aria-labelledby="theme-panel-title"
         >
+          {/* Compact popup heading */}
           <div className="theme-panel-heading">
-            <div>
-              <h2 id="theme-panel-title">
-                Appearance
-              </h2>
-
-              <p>Personalise your workspace</p>
-            </div>
+            <h2 id="theme-panel-title">
+              Appearance
+            </h2>
 
             <button
               type="button"
@@ -137,56 +163,57 @@ export default function ThemeSwitcher() {
               aria-label="Close appearance panel"
               onClick={closePanel}
             >
-              <X size={19} aria-hidden="true" />
+              <X size={16} aria-hidden="true" />
             </button>
           </div>
 
-          {/* Theme selection options */}
+          {/* Theme icon buttons */}
           <div
             className="theme-options"
             role="group"
             aria-label="Workspace themes"
           >
-            {themeOptions.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                className={`theme-option ${
-                  theme === option.id ? 'selected' : ''
-                }`}
-                aria-pressed={theme === option.id}
-                onClick={() => setTheme(option.id)}
-              >
-                <div
-                  className="theme-preview"
-                  aria-hidden="true"
+            {themeOptions.map((option) => {
+              const Icon = option.icon;
+              const isSelected = theme === option.id;
+
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  className={`theme-option ${
+                    isSelected ? 'selected' : ''
+                  }`}
+                  aria-label={option.name}
+                  aria-pressed={isSelected}
+                  title={option.name}
+                  style={{
+                    color: option.color,
+                    backgroundColor: isSelected
+                      ? option.background
+                      : undefined,
+                    borderColor: isSelected
+                      ? option.color
+                      : undefined,
+                  }}
+                  onClick={() => setTheme(option.id)}
                 >
-                  {option.colors.map((color) => (
-                    <span
-                      key={color}
-                      style={{ backgroundColor: color }}
-                    />
-                  ))}
-                </div>
-
-                <div className="theme-option-info">
-                  <strong>{option.name}</strong>
-                  <span>{option.description}</span>
-                </div>
-
-                {theme === option.id && (
-                  <Check
-                    size={19}
-                    className="theme-selected-icon"
+                  <Icon
+                    size={23}
+                    strokeWidth={1.8}
                     aria-hidden="true"
                   />
-                )}
-              </button>
-            ))}
+                </button>
+              );
+            })}
           </div>
 
-          <p className="theme-panel-footer">
-            Your preference is saved automatically.
+          {/* Current theme name */}
+          <p
+            className="theme-current-name"
+            aria-live="polite"
+          >
+            {selectedTheme?.name}
           </p>
         </section>
       )}
