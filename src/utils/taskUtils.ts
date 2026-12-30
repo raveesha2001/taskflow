@@ -1,4 +1,6 @@
 import type { Task } from '../types/task';
+import type { TaskFilterOptions } from '../types/taskFilter';
+
 
 // Get today's date in local time
 export function getTodayDate(): string {
@@ -62,4 +64,76 @@ export function getTaskStatistics(tasks: Task[]) {
     overdue,
     completionRate,
   };
+}
+
+// Search, filter and sort tasks without changing the store
+export function filterAndSortTasks(
+  tasks: Task[],
+  filters: TaskFilterOptions,
+): Task[] {
+  const searchTerm = filters.search.trim().toLowerCase();
+
+  const filteredTasks = tasks.filter((task) => {
+    const matchesSearch =
+      task.title.toLowerCase().includes(searchTerm) ||
+      task.description.toLowerCase().includes(searchTerm) ||
+      task.category.toLowerCase().includes(searchTerm);
+
+    const matchesStatus =
+      filters.status === 'All' ||
+      (filters.status === 'Overdue'
+        ? isTaskOverdue(task)
+        : task.status === filters.status);
+
+    const matchesPriority =
+      filters.priority === 'All' ||
+      task.priority === filters.priority;
+
+    const matchesCategory =
+      filters.category === 'All' ||
+      task.category === filters.category;
+
+    return (
+      matchesSearch &&
+      matchesStatus &&
+      matchesPriority &&
+      matchesCategory
+    );
+  });
+
+  // Priority ranking for sorting
+  const priorityOrder = {
+    High: 3,
+    Medium: 2,
+    Low: 1,
+  };
+
+  return filteredTasks.sort((a, b) => {
+    switch (filters.sort) {
+      case 'oldest':
+        return (
+          a.createdDate.localeCompare(b.createdDate) ||
+          a.id - b.id
+        );
+
+      case 'dueDate':
+        return a.dueDate.localeCompare(b.dueDate);
+
+      case 'priority':
+        return (
+          priorityOrder[b.priority] -
+          priorityOrder[a.priority]
+        );
+
+      case 'title':
+        return a.title.localeCompare(b.title);
+
+      case 'newest':
+      default:
+        return (
+          b.createdDate.localeCompare(a.createdDate) ||
+          b.id - a.id
+        );
+    }
+  });
 }

@@ -292,3 +292,58 @@
 .stat-card:hover .stat-icon {
   transform: scale(1.08);
 }
+
+/* Reusable priority badges */
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.priority-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.priority-high {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.priority-medium {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.priority-low {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+/* Interactive dashboard statistics */
+.stat-clickable {
+  display: block;
+  cursor: pointer;
+}
+
+.stat-navigation-icon {
+  position: absolute;
+  top: 18px;
+  right: 16px;
+  color: var(--stat-accent);
+  opacity: 0.75;
+  transition: transform 0.2s ease;
+}
+
+.stat-clickable:hover .stat-navigation-icon {
+  transform: translate(2px, -2px);
+}

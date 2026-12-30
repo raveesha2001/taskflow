@@ -1,0 +1,537 @@
+/* Task page structure */
+.tasks-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.tasks-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.tasks-page-heading h1 {
+  color: var(--color-text);
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.tasks-page-heading p {
+  margin-top: 8px;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tasks-page-heading .btn-primary {
+  flex-shrink: 0;
+}
+
+.tasks-page-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  color: var(--color-accent-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Filter panel */
+.task-filter-panel {
+  padding: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: 0 3px 14px var(--color-shadow);
+}
+
+.task-filter-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* Search input */
+.task-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  max-width: 440px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 9px;
+  background: var(--color-background);
+  color: var(--color-muted);
+}
+
+.task-search:focus-within {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.task-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 14px;
+}
+
+.task-search input::placeholder {
+  color: var(--color-muted);
+}
+
+.task-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.task-search-clear {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+}
+
+/* Table and card view selector */
+.task-view-switch {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-background);
+}
+
+.task-view-switch button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 36px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-muted);
+  transition: background 0.2s, color 0.2s;
+}
+
+.task-view-switch button:hover {
+  background: var(--color-surface-hover);
+}
+
+.task-view-switch button.active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* Filter controls */
+.task-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 14px;
+}
+
+.task-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.task-filter-field label {
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.task-filter-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.task-reset-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.task-reset-button:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+
+.task-results-heading {
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Responsive task table */
+.task-table-container {
+  min-width: 0;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: 0 3px 14px var(--color-shadow);
+}
+
+.task-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.task-table th {
+  padding: 16px;
+  background: var(--color-surface-hover);
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.task-table td {
+  padding: 18px 16px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.task-table td:first-child {
+  width: 30%;
+}
+
+.task-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.task-table tbody tr:hover {
+  background: var(--color-surface-hover);
+}
+
+.task-title-link {
+  color: var(--color-text);
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.task-title-link:hover {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+}
+
+.task-table-description {
+  max-width: 280px;
+  margin-top: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+/* Task action buttons */
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.task-action-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-muted);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+
+.task-action-button:hover {
+  transform: translateY(-2px);
+}
+
+.action-view:hover {
+  background: var(--color-info-soft);
+  color: var(--color-info);
+}
+
+.action-edit:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+
+.action-delete:hover {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+/* Overdue task indicators */
+.task-overdue {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.task-overdue-label {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-danger);
+  font-size: 10px;
+}
+
+/* Card view layout */
+.task-card-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 280px), 1fr)
+  );
+  gap: 18px;
+}
+
+.task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: 0 3px 12px var(--color-shadow);
+  animation: task-card-enter 0.35s ease-out;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+.task-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px var(--color-shadow);
+}
+
+.task-card-top,
+.task-card-meta,
+.task-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.task-card-category {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-accent-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.task-card h2 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.task-card-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  min-height: 42px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.task-card-date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.task-card-date.task-overdue {
+  color: var(--color-danger);
+}
+
+.task-card-overdue {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px;
+  border-radius: 7px;
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-size: 11px;
+}
+
+.task-card-footer {
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid var(--color-border);
+}
+
+.task-card-footer > span {
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+/* No matching results */
+.task-no-results {
+  position: relative;
+}
+
+.task-no-results .feedback-state {
+  padding-bottom: 85px;
+}
+
+.task-no-results > button {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.task-no-results > button:hover {
+  transform: translateX(-50%);
+}
+
+/* Screen reader only text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Task card entrance animation */
+@keyframes task-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet filter layout */
+@media (max-width: 1200px) {
+  .task-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .task-reset-button {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}
+
+/* Mobile task layout */
+@media (max-width: 600px) {
+  .tasks-page {
+    gap: 18px;
+  }
+
+  .tasks-page-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tasks-page-heading h1 {
+    font-size: 26px;
+  }
+
+  .tasks-page-heading .btn-primary {
+    width: 100%;
+  }
+
+  .task-filter-panel {
+    padding: 15px;
+  }
+
+  .task-filter-top {
+    gap: 8px;
+  }
+
+  .task-filter-grid {
+    gap: 12px;
+  }
+
+  .task-card {
+    padding: 17px;
+  }
+
+  .task-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .task-reset-button {
+    width: 100%;
+  }
+}
+
+/* Accessibility: reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .tasks-page *,
+  .tasks-page *::before,
+  .tasks-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

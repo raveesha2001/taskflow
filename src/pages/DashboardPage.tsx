@@ -93,6 +93,7 @@ export default function DashboardPage() {
               value={stats.total}
               icon={ListTodo}
               variant="primary"
+              to="/tasks"
             />
 
             <StatCard
@@ -100,6 +101,7 @@ export default function DashboardPage() {
               value={stats.pending}
               icon={Clock}
               variant="warning"
+              to="/tasks?status=Pending"
             />
 
             <StatCard
@@ -107,6 +109,7 @@ export default function DashboardPage() {
               value={stats.inProgress}
               icon={LoaderCircle}
               variant="info"
+              to="/tasks?status=In%20Progress"
             />
 
             <StatCard
@@ -114,6 +117,7 @@ export default function DashboardPage() {
               value={stats.completed}
               icon={CheckCircle2}
               variant="success"
+              to="/tasks?status=Completed"
             />
 
             <StatCard
@@ -121,6 +125,7 @@ export default function DashboardPage() {
               value={stats.overdue}
               icon={AlertTriangle}
               variant="danger"
+              to="/tasks?status=Overdue"
             />
           </div>
 

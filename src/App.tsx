@@ -9,9 +9,9 @@ import DashboardPage from './pages/DashboardPage';
 import NotFoundPage from './pages/NotFoundPage';
 import ProtectedRoute from './routes/ProtectedRoute';
 import MainLayout from './layouts/MainLayout';
-
 import { useTheme } from './hooks/useTheme';
 import './styles/themes.css';
+import TasksPage from './pages/TasksPage';
 
 export default function App() {
   // Apply the global workspace theme
@@ -32,6 +32,11 @@ export default function App() {
             <Route
               path="/"
               element={<DashboardPage />}
+            />
+
+            <Route
+              path="/tasks"
+              element={<TasksPage />}
             />
           </Route>
         </Route>
