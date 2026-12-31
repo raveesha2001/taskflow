@@ -1,4 +1,5 @@
 import {
+  useCallback,
   useEffect,
   useMemo,
   useState,
@@ -6,12 +7,15 @@ import {
 
 import {
   Link,
+  useLocation,
+  useNavigate,
   useSearchParams,
 } from 'react-router-dom';
 
 import { Plus, ListTodo } from 'lucide-react';
-
 import { useTaskStore } from '../store/taskStore';
+import ConfirmationModal from '../components/common/ConfirmationModal';
+import Toast from '../components/common/Toast';
 
 import type {
   TaskFilterOptions,
@@ -69,6 +73,26 @@ export default function TasksPage() {
   const [searchParams, setSearchParams] =
     useSearchParams();
 
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Local modal and notification state
+  const [deleteTaskId, setDeleteTaskId] =
+    useState<number | null>(null);
+
+  const [toast, setToast] = useState<{
+    message: string;
+    type: 'success' | 'error';
+  } | null>(null);
+
+  const selectedTask = tasks.find(
+    (task) => task.id === deleteTaskId,
+  );
+
+  const closeToast = useCallback(() => {
+    setToast(null);
+  }, []);
+
   // Local filter and view state
   const [localFilters, setLocalFilters] =
     useState<TaskFilterOptions>(defaultFilters);
@@ -96,6 +120,35 @@ export default function TasksPage() {
   useEffect(() => {
     void fetchTasks();
   }, [fetchTasks]);
+
+  // Receive feedback from create and edit pages
+  useEffect(() => {
+    const message = location.state?.message;
+
+    if (typeof message !== 'string') return;
+
+    const timer = window.setTimeout(() => {
+      setToast({
+        message,
+        type: 'success',
+      });
+
+      // Clear navigation state to prevent repeated notifications
+      navigate(
+        {
+          pathname: location.pathname,
+          search: location.search,
+          hash: location.hash,
+        },
+        {
+          replace: true,
+          state: null,
+        },
+      );
+    }, 0);
+
+    return () => window.clearTimeout(timer);
+  }, [location, navigate]);
 
   // Calculate matching tasks
   const filteredTasks = useMemo(
@@ -129,20 +182,34 @@ export default function TasksPage() {
     setSearchParams({}, { replace: true });
   }
 
-  // Temporary delete confirmation
+  // Open delete confirmation
   function handleDelete(id: number) {
-    const task = tasks.find((item) => item.id === id);
-
-    if (!task) return;
-
-    const confirmed = window.confirm(
-      `Are you sure you want to delete "${task.title}"?`,
-    );
-
-    if (confirmed) {
-      deleteTask(id);
-    }
+    setDeleteTaskId(id);
   }
+
+  // Delete task after user confirmation
+  function handleConfirmDelete() {
+    if (!selectedTask) return;
+
+    try {
+      deleteTask(selectedTask.id);
+        requestAnimationFrame(() => {
+          document.getElementById('tasks-heading')?.focus();
+        });
+
+      setToast({
+        message: 'Task deleted successfully.',
+        type: 'success',
+      });
+    } catch {
+      setToast({
+        message: 'Unable to delete task. Please try again.',
+        type: 'error',
+      });
+    } finally {
+      setDeleteTaskId(null);
+    }
+  }  
 
   return (
     <section className="tasks-page">
@@ -154,7 +221,9 @@ export default function TasksPage() {
             Task management
           </div>
 
-          <h1>My Tasks</h1>
+          <h1 id="tasks-heading" tabIndex={-1}>
+            My Tasks
+          </h1>
 
           <p>
             Organise, prioritise and manage your work.
@@ -229,6 +298,24 @@ export default function TasksPage() {
             </div>
           )}
         </>
+      )}
+      {/* Delete confirmation modal */}
+      {selectedTask && (
+        <ConfirmationModal
+          title="Delete task?"
+          message={`Are you sure you want to delete "${selectedTask.title}"?`}
+          onConfirm={handleConfirmDelete}
+          onCancel={() => setDeleteTaskId(null)}
+        />
+      )}
+
+      {/* Operation feedback */}
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={closeToast}
+        />
       )}
     </section>
   );

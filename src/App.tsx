@@ -12,6 +12,9 @@ import MainLayout from './layouts/MainLayout';
 import { useTheme } from './hooks/useTheme';
 import './styles/themes.css';
 import TasksPage from './pages/TasksPage';
+import CreateTaskPage from './pages/CreateTaskPage';
+import EditTaskPage from './pages/EditTaskPage';
+import TaskDetailsPage from './pages/TaskDetailsPage';
 
 export default function App() {
   // Apply the global workspace theme
@@ -29,14 +32,23 @@ export default function App() {
         {/* Protected application routes */}
         <Route element={<ProtectedRoute />}>
           <Route element={<MainLayout />}>
+            <Route path="/" element={<DashboardPage />} />
+
+            <Route path="/tasks" element={<TasksPage />} />
+
             <Route
-              path="/"
-              element={<DashboardPage />}
+              path="/tasks/new"
+              element={<CreateTaskPage />}
             />
 
             <Route
-              path="/tasks"
-              element={<TasksPage />}
+              path="/tasks/:id"
+              element={<TaskDetailsPage />}
+            />
+
+            <Route
+              path="/tasks/:id/edit"
+              element={<EditTaskPage />}
             />
           </Route>
         </Route>
